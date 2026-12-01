@@ -2,10 +2,10 @@
   "_README": "EE 513 Project 1. Copy this file into your repository as results.json and replace every value with your own measurement. Each entry is [value, uncertainty] in the units named by the key. Use null for anything you did not measure; do not delete keys, and do not invent an uncertainty you cannot defend.",
   "camera": "iPhone 16 back camera 5.96mm f/1.6",
   "capture_app": "RawCam",
-  "cfa_pattern": "RGGB",
+  "cfa_pattern": "BGGR",
   "raw_width_px": 4032,
   "raw_height_px": 3024,
-  "binned_from_higher_resolution_sensor": false,
+  "binned_from_higher_resolution_sensor": true,
   "focal_length_px": [
     3125.3046982849087,
     4.938544819071338

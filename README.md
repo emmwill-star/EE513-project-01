@@ -37,8 +37,28 @@ notebook; they are not necessarily independent measurement uncertainties.
 
 ## Reproduce
 
-From the repository root, execute the notebook with:
+The project requires Python 3.12 and [uv](https://docs.astral.sh/uv/). Its
+dependencies are defined in `pyproject.toml` in this repository; no parent
+EE513 checkout is needed.
+
+The RAW captures are not tracked in Git and have not yet been published for
+download. To reproduce the measurements, place the original DNGs in this layout:
+
+```text
+images/
+  calibration/  cb1.DNG through cb15.DNG, cb20.DNG through cb23.DNG
+  noise/        0a.DNG through 10a.DNG and 0b.DNG through 10b.DNG;
+                dark1.DNG through dark5.DNG
+  edge1.DNG through edge5.DNG
+  IMG_0294.DNG through IMG_0297.DNG
+```
+
+From this repository's root, install the environment and execute the notebook:
 
 ```bash
-uv run --project . jupyter nbconvert --to notebook --execute projects/01_project/project_main.ipynb --output project_main.executed.ipynb
+uv sync
+uv run jupyter nbconvert --to notebook --execute project_main.ipynb --output project_main.executed.ipynb --ExecutePreprocessor.timeout=-1
 ```
+
+Execution updates `results.json` and writes figures under `images/`. The
+executed notebook and images are ignored by Git.
